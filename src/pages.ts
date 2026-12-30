@@ -1,5 +1,5 @@
 // 各ページの HTML を組み立てる（routes/ のハンドラから呼ぶ）
-import { posts, notes, profile, slides, findPost, findNote, type Entry, type Note, type Slide } from "./content";
+import { posts, postListItems, notes, profile, slides, findPost, findNote, type PostListItem, type Note, type Slide } from "./content";
 import { layout, esc, SITE_TITLE, SITE_DESCRIPTION, SITE_URL, TWITTER_WIDGET } from "./layout";
 import ogpCache from "../build/ogp-cache.json";
 
@@ -32,16 +32,18 @@ const AUTHOR = { name: "dak2", avatar: "https://github.com/dak2.png?size=80" };
 
 const empty = (msg: string) => `<p class="empty">${msg}</p>`;
 
-function postRow(p: Entry) {
+function postRow(p: PostListItem) {
+  const linkAttrs =
+    p.kind === "external" ? `href="${esc(p.url)}" target="_blank" rel="noopener"` : `href="/posts/${p.slug}"`;
   return `<li class="scrap-row">
-  <a class="scrap-row-title" href="/posts/${p.slug}">${esc(p.title)}</a>
+  <a class="scrap-row-title" ${linkAttrs}>${esc(p.title)}</a>
   <div class="scrap-row-meta">
     <time>${esc(p.date)}</time>
   </div>
 </li>`;
 }
 
-const postIndexList = (items: Entry[]) =>
+const postIndexList = (items: PostListItem[]) =>
   items.length ? `<ul class="scrap-list">${items.map(postRow).join("")}</ul>` : empty("まだ記事はありません。");
 
 // Notes（スクラップ）の一覧行: タイトル・コメント数・更新日・状態
@@ -103,7 +105,7 @@ export function homePage(origin: string) {
 <section class="intro">
   <p>${esc(SITE_DESCRIPTION)}</p>
 </section>
-${posts.length ? `<section>${sectionHead("Posts", "/posts")}${postIndexList(posts.slice(0, 3))}</section>` : ""}
+${postListItems.length ? `<section>${sectionHead("Posts", "/posts")}${postIndexList(postListItems.slice(0, 3))}</section>` : ""}
 ${notes.length ? `<section>${sectionHead("Notes", "/notes")}${noteList(notes.slice(0, 5))}</section>` : ""}
 ${slides.length ? `<section>${sectionHead("Slides", "/slides")}<ul class="slides">${slides.slice(0, 2).map(slideCard).join("")}</ul></section>` : ""}`;
   return layout({ title: SITE_TITLE, description: SITE_DESCRIPTION, url: origin + "/", content });
@@ -125,7 +127,7 @@ export function postsIndexPage(origin: string) {
     description: "dak2 の記事一覧",
     url: origin + "/posts",
     section: "posts",
-    content: `<h1 class="page-title">Posts</h1>${postIndexList(posts)}`,
+    content: `<h1 class="page-title">Posts</h1>${postIndexList(postListItems)}`,
   });
 }
 
