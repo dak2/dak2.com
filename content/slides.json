@@ -1,5 +1,11 @@
 [
   {
+    "title": "花金の型 2026",
+    "date": "2026",
+    "event": "大江戸Ruby会議11",
+    "url": "https://speakerdeck.com/dak2/hanakin-no-kata-2026"
+  },
+  {
     "title": "No Types Needed, Just Callable Method Check",
     "date": "2026",
     "event": "RubyKaigi 2026",
