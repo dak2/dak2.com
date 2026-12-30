@@ -16,6 +16,7 @@ npm run deploy   # fetch OGP, build, deploy to Cloudflare
 | --- | --- |
 | Profile | `content/profile.md` |
 | Posts | `content/posts/<slug>.md` |
+| Posts (external) | `content/external-posts.json` (`title`, `date`, `url`; listed in Posts, linking to the original article) |
 | Notes | `content/notes/<slug>.md` (scrap-style: split comments with `@YYYY-MM-DD HH:MM` lines, `closed: true` to close) |
 | Slides | `content/slides.json` |
 

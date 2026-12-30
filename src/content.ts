@@ -1,6 +1,7 @@
 // content/ 以下の Markdown は build/markdown.ts（Vite プラグイン）がビルド時に HTML 化している
 import profileMd from "../content/profile.md";
 import slidesJson from "../content/slides.json";
+import externalPostsJson from "../content/external-posts.json";
 
 export type Entry = {
   slug: string;
@@ -30,6 +31,18 @@ function collection(modules: Record<string, Module>): Entry[] {
 export const posts = collection(
   import.meta.glob("../content/posts/*.md", { import: "default", eager: true }) as Record<string, Module>,
 );
+
+export type ExternalPost = { title: string; date: string; url: string };
+export type PostListItem =
+  | ({ kind: "internal" } & Entry)
+  | ({ kind: "external" } & ExternalPost);
+
+const externalPosts: ExternalPost[] = externalPostsJson;
+
+export const postListItems: PostListItem[] = [
+  ...posts.map((p) => ({ kind: "internal" as const, ...p })),
+  ...externalPosts.map((p) => ({ kind: "external" as const, ...p })),
+].sort((a, b) => b.date.localeCompare(a.date));
 
 // Notes: Zenn のスクラップ風。1 ファイル = 1 スレッドで、`@日時` の行ごとにコメントを追記していく
 export type Comment = { at: string; html: string };
