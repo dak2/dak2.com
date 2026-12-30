@@ -163,6 +163,12 @@
     "image": "https://ogimage.blog.st-hatena.com/10328749687203430916/6802418398310500273/1733817415",
     "siteName": "そーだいなるらくがき帳"
   },
+  "https://speakerdeck.com/dak2/hanakin-no-kata-2026": {
+    "title": "花金の型",
+    "description": "大江戸Ruby会議11の登壇資料",
+    "image": "https://files.speakerdeck.com/presentations/626dc4538d69499395efffdec0d7c841/slide_0.jpg?41946413",
+    "siteName": "Speaker Deck"
+  },
   "https://speakerdeck.com/dak2/no-types-needed-just-callable-method-check": {
     "title": "No Types Needed,  Just Callable Method Check",
     "description": "RubyKaigi2026 Day2 Sub Arena",
