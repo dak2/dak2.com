@@ -3,8 +3,7 @@
 // - 相対パスの画像を Vite の import に置き換え（ハッシュ付き URL・lazy 読み込み）
 // - URL だけの段落 → リンクカード / X の埋め込み
 // - コードブロック → Shiki でハイライト（ライト/ダーク両テーマ、行番号は CSS）
-// - `@2026-10-24 17:30` だけの行で本文を区切ると、スクラップのコメント（entries）として分割
-// 生成されるモジュール: export default { title, date, description, image, closed, hasTweet, html, entries }
+// 生成されるモジュール: export default { title, date, description, image, hasTweet, html }
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { Marked, type Token, type Tokens } from "marked";
@@ -55,20 +54,6 @@ function parseFrontmatter(src: string) {
     meta[line.slice(0, i).trim()] = line.slice(i + 1).trim().replace(/^["']|["']$/g, "");
   }
   return { meta, body: src.slice(m[0].length) };
-}
-
-// 「@日時」だけの行で本文をコメントに分割する（コードブロック内は対象外）
-const ENTRY_RE = /^@(\d{4}-\d{2}-\d{2}(?:[ T]\d{2}:\d{2})?)\s*$/;
-function splitEntries(body: string) {
-  const entries: { at: string; body: string }[] = [];
-  let inFence = false;
-  for (const line of body.split(/\r?\n/)) {
-    if (/^\s*(```|~~~)/.test(line)) inFence = !inFence;
-    const m = !inFence && line.match(ENTRY_RE);
-    if (m) entries.push({ at: m[1].replace("T", " "), body: "" });
-    else if (entries.length) entries[entries.length - 1].body += line + "\n";
-  }
-  return entries;
 }
 
 const langOf = (lang?: string) => (lang ?? "").trim().split(/\s+/)[0].toLowerCase();
@@ -145,11 +130,7 @@ export function markdown(): Plugin {
       const { meta, body } = parseFrontmatter(src);
       // 新しく書いた URL の OGP はここで取得する（dev でも保存するだけでカードになる）
       ogp = await fillOgp(body, ogp);
-      const parts = splitEntries(body);
-      const html = parts.length ? "" : await renderMarkdown(body, ogp, addAsset);
-      const entries = await Promise.all(
-        parts.map(async (e) => ({ at: e.at, html: await renderMarkdown(e.body, ogp, addAsset) })),
-      );
+      const html = await renderMarkdown(body, ogp, addAsset);
       const image = meta.image ? (isRelative(meta.image) ? addAsset(meta.image) : meta.image) : undefined;
       const hasTweet = body.split(/\r?\n/).some((line) => {
         const url = cardUrlOfLine(line);
@@ -170,10 +151,8 @@ export function markdown(): Plugin {
         `  date: ${JSON.stringify(meta.date ?? "")},`,
         `  description: ${JSON.stringify(meta.description ?? "")},`,
         `  image: ${image ? toExpr(image) : "undefined"},`,
-        `  closed: ${meta.closed === "true"},`,
         `  hasTweet: ${hasTweet},`,
         `  html: ${toExpr(html)},`,
-        `  entries: [${entries.map((e) => `{ at: ${JSON.stringify(e.at)}, html: ${toExpr(e.html)} }`).join(", ")}],`,
         `};`,
       ].join("\n");
       return { code, map: null };

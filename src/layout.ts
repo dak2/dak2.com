@@ -7,7 +7,6 @@ export const SITE_DESCRIPTION = "dak2 のサイト。技術的なことや趣味
 export const SECTIONS = [
   { key: "profile", label: "Profile", href: "/profile" },
   { key: "posts", label: "Posts", href: "/posts" },
-  { key: "notes", label: "Notes", href: "/notes" },
   { key: "slides", label: "Slides", href: "/slides" },
 ] as const;
 export type SectionKey = (typeof SECTIONS)[number]["key"];

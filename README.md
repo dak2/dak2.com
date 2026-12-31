@@ -17,10 +17,9 @@ npm run deploy   # fetch OGP, build, deploy to Cloudflare
 | Profile | `content/profile.md` |
 | Posts | `content/posts/<slug>.md` |
 | Posts (external) | `content/external-posts.json` (`title`, `date`, `url`; listed in Posts, linking to the original article) |
-| Notes | `content/notes/<slug>.md` (scrap-style: split comments with `@YYYY-MM-DD HH:MM` lines, `closed: true` to close) |
-| Slides | `content/slides.json` |
+| Slides | `content/slides.json` (`title`, `date` as `YYYY/MM/DD`, `event`, `url`; listed newest first) |
 
-Posts and Notes take frontmatter (`title`, `date`, `description`, `image`). A line containing only a URL becomes a link card, or an embed for X posts. Refresh OGP data with `npm run ogp:refresh`.
+Posts take frontmatter (`title`, `date`, `description`, `image`). A line containing only a URL becomes a link card, or an embed for X posts. Refresh OGP data with `npm run ogp:refresh`.
 
 ## Deploy
 

@@ -5,10 +5,8 @@ declare module "*.md" {
     date: string;
     description: string;
     image?: string;
-    closed: boolean;
     hasTweet: boolean;
     html: string;
-    entries: { at: string; html: string }[];
   };
   export default entry;
 }
