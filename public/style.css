@@ -25,32 +25,14 @@ article h1 { margin-bottom:0; line-height:1.4; }
 .section-head h2 { margin:0 0 4px; font-size:1.15rem; }
 .section-head a { font-size:.85rem; text-decoration:none; white-space:nowrap; }
 
-/* Notes（Zenn のスクラップ風） */
-.scrap-list { list-style:none; padding:0; margin:8px 0 0; }
-.scrap-row { padding:16px 0; border-bottom:1px solid var(--border); }
-.scrap-row-title { display:block; font-size:1.1rem; font-weight:600; line-height:1.5; color:var(--fg); text-decoration:none; }
-.scrap-row-title:hover { color:var(--accent); }
-.scrap-row-meta { display:flex; flex-wrap:wrap; align-items:center; gap:4px 14px; margin-top:6px; font-size:.82rem; color:var(--muted); }
-.scrap-row-meta time { font-size:inherit; }
-.badge { display:inline-block; padding:1px 10px; border-radius:999px; font-size:.75rem; font-weight:600; line-height:1.7; }
-.badge-open { color:#1a7f37; background:#dafbe1; }
-.badge-closed { color:var(--muted); background:var(--code); border:1px solid var(--border); }
-@media (prefers-color-scheme: dark) { .badge-open { color:#3fb950; background:rgba(46,160,67,.15); } }
-.scrap-title { margin:8px 0 0; font-size:1.7rem; line-height:1.4; }
-.scrap-comments { display:flex; flex-direction:column; gap:16px; margin-top:24px; }
-.scrap-comment { border:1px solid var(--border); border-radius:10px; padding:14px 18px; background:var(--bg); min-width:0; }
-.scrap-comment:target { border-color:var(--accent); box-shadow:0 0 0 2px color-mix(in srgb, var(--accent) 25%, transparent); }
-.scrap-comment-head { display:flex; align-items:center; gap:10px; font-size:.85rem; }
-.avatar { width:28px; height:28px; border-radius:50%; background:var(--code); }
-.author { font-weight:600; }
-.permalink { color:var(--muted); text-decoration:none; }
-.permalink:hover { text-decoration:underline; }
-.scrap-comment-body { margin-top:4px; }
-.scrap-comment-body > :first-child { margin-top:8px; }
-.scrap-comment-body > :last-child { margin-bottom:0; }
-.scrap-closed { margin-top:20px; padding:10px 16px; border-radius:8px; background:var(--code); color:var(--muted); font-size:.9rem; text-align:center; }
+/* Posts の一覧 */
+.post-list { list-style:none; padding:0; margin:8px 0 0; }
+.post-row { padding:16px 0; border-bottom:1px solid var(--border); }
+.post-row-title { display:block; font-size:1.1rem; font-weight:600; line-height:1.5; color:var(--fg); text-decoration:none; }
+.post-row-title:hover { color:var(--accent); }
+.post-row-meta { display:flex; flex-wrap:wrap; align-items:center; gap:4px 14px; margin-top:6px; font-size:.82rem; color:var(--muted); }
+.post-row-meta time { font-size:inherit; }
 .empty { color:var(--muted); padding:16px 0; }
-.back { margin-top:24px; }
 
 /* Slides */
 .slides { list-style:none; padding:0; margin:16px 0 0; display:grid; grid-template-columns:repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap:24px; }
@@ -115,11 +97,10 @@ blockquote.twitter-tweet { border:1px solid var(--border); border-left:4px solid
 @media (max-width:480px) {
   body { font-size:15.5px; }
   .site-header { padding-top:20px; }
-  .page-title, .scrap-title { font-size:1.5rem; }
+  .page-title { font-size:1.5rem; }
   article h1 { font-size:1.6rem; }
   h2 { font-size:1.3rem; }
   h3 { font-size:1.12rem; }
-  .scrap-comment { padding:12px 14px; }
   .shiki { font-size:.85em; }
   .shiki .line::before { width:2em; margin-right:.75em; }
   blockquote { padding-left:12px; }
